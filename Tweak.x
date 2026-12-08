@@ -1,5 +1,5 @@
-// TimeUnlock17 — TimeUnlockXI'nin iOS 15–17 rootless (Dopamine) için yeniden yazımı.
-// Kilit ekranına o anki saati (örn. 14:32 -> 1432) girince gerçek şifrenizle kilidi açar.
+// TimeUnlock17 — unlock your device with the current time (iOS 15–17, rootless / Dopamine).
+// Entering the current time on the Lock Screen (e.g. 14:32 -> 1432) unlocks with your real passcode.
 
 #import <UIKit/UIKit.h>
 
