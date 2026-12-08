@@ -9,5 +9,6 @@ TimeUnlock17Prefs_FRAMEWORKS = UIKit
 TimeUnlock17Prefs_PRIVATE_FRAMEWORKS = Preferences
 TimeUnlock17Prefs_INSTALL_PATH = /Library/PreferenceBundles
 TimeUnlock17Prefs_CFLAGS = -fobjc-arc
+TimeUnlock17Prefs_LDFLAGS = -F$(CURDIR)/Frameworks
 
 include $(THEOS_MAKE_PATH)/bundle.mk
