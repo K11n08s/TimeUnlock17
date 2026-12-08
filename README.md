@@ -60,7 +60,9 @@ The tweak hooks the passcode entry view in SpringBoard (`SBUIPasscodeLockViewBas
 
 ## Troubleshooting
 
-If the time code doesn't unlock the device, or SpringBoard misbehaves, reboot into Dopamine safe mode, uninstall the tweak, and open an issue with your iOS version.
+The tweak writes a debug log to `/var/mobile/Documents/TimeUnlock17.log` (open it with Filza). It records which views were hooked, whether settings were loaded, and every passcode attempt — only lengths and match results, never the digits.
+
+If the time code doesn't unlock the device, or SpringBoard misbehaves, reboot into Dopamine safe mode, uninstall the tweak, and open an issue with your iOS version and the log file.
 
 ## Project structure
 
