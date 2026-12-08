@@ -8,4 +8,5 @@ exports:
     objc-classes:    [ PSListController, PSViewController, PSSpecifier,
                        PSTableCell, PSListItemsController, PSEditableListController,
                        PSRootController ]
+    objc-ivars:      [ PSListController._specifiers ]
 ...
