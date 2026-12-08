@@ -17,7 +17,11 @@ static NSInteger tuOffset = 0;
 
 #pragma mark - Debug log (never logs passcode digits)
 
+// Set to 1 to write a debug log to LOG_PATH.
+#define TU_DEBUG 0
+
 static void tuLog(NSString *fmt, ...) {
+#if TU_DEBUG
     va_list args;
     va_start(args, fmt);
     NSString *msg = [[NSString alloc] initWithFormat:fmt arguments:args];
@@ -33,6 +37,7 @@ static void tuLog(NSString *fmt, ...) {
     [fh seekToEndOfFile];
     [fh writeData:[line dataUsingEncoding:NSUTF8StringEncoding]];
     [fh closeFile];
+#endif
 }
 
 #pragma mark - Preferences
