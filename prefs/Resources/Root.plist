@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>title</key><string>TimeUnlock17</string>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key><string>PSGroupCell</string>
+			<key>footerText</key><string>Kilit ekranına o anki saati (örn. 14:32 → 1432) girerek kilidi açın. Saat kodu, cihaz şifrenizle AYNI uzunlukta olmalı: 6 haneli şifrede 2 haneli bir ek girin.</string>
+		</dict>
+		<dict>
+			<key>cell</key><string>PSSwitchCell</string>
+			<key>label</key><string>Etkin</string>
+			<key>key</key><string>enabled</string>
+			<key>default</key><false/>
+			<key>defaults</key><string>com.timeunlock17.prefs</string>
+			<key>PostNotification</key><string>com.timeunlock17.prefs.changed</string>
+		</dict>
+		<dict>
+			<key>cell</key><string>PSSecureEditTextCell</string>
+			<key>label</key><string>Gerçek şifre</string>
+			<key>key</key><string>realPasscode</string>
+			<key>keyboard</key><string>numbers</string>
+			<key>defaults</key><string>com.timeunlock17.prefs</string>
+			<key>PostNotification</key><string>com.timeunlock17.prefs.changed</string>
+		</dict>
+		<dict>
+			<key>cell</key><string>PSEditTextCell</string>
+			<key>label</key><string>Ek (6 hane için)</string>
+			<key>key</key><string>suffix</string>
+			<key>keyboard</key><string>numbers</string>
+			<key>placeholder</key><string>örn. 00</string>
+			<key>defaults</key><string>com.timeunlock17.prefs</string>
+			<key>PostNotification</key><string>com.timeunlock17.prefs.changed</string>
+		</dict>
+		<dict>
+			<key>cell</key><string>PSSwitchCell</string>
+			<key>label</key><string>24 saat biçimi</string>
+			<key>key</key><string>use24h</string>
+			<key>default</key><true/>
+			<key>defaults</key><string>com.timeunlock17.prefs</string>
+			<key>PostNotification</key><string>com.timeunlock17.prefs.changed</string>
+		</dict>
+		<dict>
+			<key>cell</key><string>PSEditTextCell</string>
+			<key>label</key><string>Dakika kaydırma</string>
+			<key>key</key><string>offsetMinutes</string>
+			<key>keyboard</key><string>numbers</string>
+			<key>placeholder</key><string>0</string>
+			<key>defaults</key><string>com.timeunlock17.prefs</string>
+			<key>PostNotification</key><string>com.timeunlock17.prefs.changed</string>
+		</dict>
+	</array>
+</dict>
+</plist>

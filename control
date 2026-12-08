@@ -1,0 +1,9 @@
+Package: com.timeunlock17
+Name: TimeUnlock17
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Unlock your device with the current time (iOS 15-17, rootless).
+Maintainer: you
+Author: you
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader, firmware (>= 15.0)
