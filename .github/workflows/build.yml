@@ -1,14 +1,20 @@
-name: Build .deb
+name: Build and release
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write # needed to create the release
+
+concurrency: release
 
 jobs:
   build:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install dependencies
         run: brew install ldid make dpkg
@@ -17,8 +23,6 @@ jobs:
         run: git clone --recursive --depth=1 https://github.com/theos/theos.git "$HOME/theos"
 
       - name: Build package
-        env:
-          THEOS: ${{ env.HOME }}/theos
         run: |
           export THEOS="$HOME/theos"
           gmake package FINALPACKAGE=1
@@ -28,3 +32,16 @@ jobs:
         with:
           name: TimeUnlock17-deb
           path: packages/*.deb
+
+      # Publishes a release only when Version in the control file is new
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(awk '/^Version:/ {print $2}' control | tr -d '\r')
+          TAG="ver$VERSION"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "::notice::$TAG already exists. Raise Version in the control file to publish a new release."
+          else
+            gh release create "$TAG" packages/*.deb --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+          fi
